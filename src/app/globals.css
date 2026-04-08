@@ -1,26 +1,204 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Kura Display (main heading font) ── */
+@font-face {
+  font-family: "Kura Display";
+  src: url("/fonts/Kura-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Bomstad Display (secondary font) ── */
+@font-face {
+  font-family: "Bomstad Display";
+  src: url("/fonts/BomstadDisplay-Regular.woff2") format("woff2"),
+       url("/fonts/BomstadDisplay-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bomstad Display";
+  src: url("/fonts/BomstadDisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bomstad Display";
+  src: url("/fonts/BomstadDisplay-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bomstad Display";
+  src: url("/fonts/BomstadDisplay-Bold.woff2") format("woff2"),
+       url("/fonts/BomstadDisplay-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bomstad Display";
+  src: url("/fonts/BomstadDisplay-Black.woff2") format("woff2"),
+       url("/fonts/BomstadDisplay-Black.woff") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-green: #136a36;
+  --color-yellow: #f6d80e;
+  --color-red: #f70132;
+  --color-cream: #fdf8ee;
+  --color-dark: #0d1f0f;
+  --font-display: "Kura Display", serif;
+  --font-secondary: "Bomstad Display", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fdf8ee;
+  --foreground: #136a36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Bomstad Display", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee 20s linear infinite;
+  display: flex;
+  width: max-content;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Grain — static, no filter, no repaints */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4t5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAFVklEQVR4XpWWB67c2BUFb3g557T/hRo9/WUMZHlgr4Bg8Z4qQgQJlHI4A8SzFVrapvmTF9O7dmYRFZ60YiBhJRCgh1FYhiLAmdvX0CzTOpNE77ME0Zty/nWWzchDtiqrmQDeuv3powQ5ta2eN0FY0InkqDD73lT9c9lEzwUNqgFHs9VQce3TVClFCQrSTfOiYkVJQBmpbq2L6iZavPnAPcoU0dSw0SUTqz/GtrGuXfbyyBniKykOWQWGqwwMA7QiYAxi+IlPdqo+hYHnUt5ZPfnsHJyNiDtnpJyayNBkF6cWoYGAMY92ZBsiKYelXiAvzsmnXqeEqHeK+mk4wyfGXeQojowNrs3jgX96uRywPFdZoJoFRWLATUGo4ATJAiRJusTXgsFZePoAX1la0nkpayJi3ZFpEuYwfWoPRTjuwAdHpacgR0ggOEPAS6uyZoosk9viYx0vXnUqOfHV5ZjF/m1pPGl6agfW2k0hDYLXDTDz3zVn9q8YjHEPrFWp1W6nkBopBq/rnio7uf4HO/oLDZeoJlFo3M6x5jaRUFeMy9tHwEa1uEe8hg7vDkh/t+LkhyTD1c3V1ZbgAAAABJRU5ErkJggg==");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #fdf8ee; }
+::-webkit-scrollbar-thumb { background: #136a36; border-radius: 3px; }
+
+/* Underline animation */
+.hover-underline {
+  position: relative;
+}
+.hover-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #f6d80e;
+  transition: width 0.3s ease;
+}
+.hover-underline:hover::after {
+  width: 100%;
+}
+
+/* Blob — only transform/opacity, GPU composited */
+@keyframes blob {
+  0%, 100% { transform: scale(1) translate(0, 0); }
+  33% { transform: scale(1.05) translate(2%, -2%); }
+  66% { transform: scale(0.97) translate(-2%, 2%); }
+}
+.blob {
+  animation: blob 10s ease-in-out infinite;
+  will-change: transform;
+  border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-16px); }
+}
+.float {
+  animation: float 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 20s linear infinite;
+  will-change: transform;
+}
+
+/* Font utility classes */
+.font-kura {
+  font-family: "Kura Display", serif;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+.font-bomstad {
+  font-family: "Bomstad Display", sans-serif;
+}
+
+/* Scroll reveal — GPU only (opacity + transform) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  will-change: transform, opacity;
+}
+.reveal-x {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  will-change: transform, opacity;
+}
+.reveal.visible,
+.reveal-x.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+.reveal.delay-4 { transition-delay: 0.4s; }
+.reveal.delay-5 { transition-delay: 0.5s; }
+.reveal-x.delay-1 { transition-delay: 0.1s; }
+.reveal-x.delay-2 { transition-delay: 0.2s; }
+.reveal-x.delay-3 { transition-delay: 0.3s; }
+.reveal-x.delay-4 { transition-delay: 0.4s; }
